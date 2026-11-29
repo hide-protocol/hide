@@ -34,3 +34,28 @@ sdk/wasm/hide_wasm_bg.wasm.d.ts
 
 # local tool state / scratch (autosync drift cleanup 2026-11-20)
 .vscode/
+# --- Environment: never commit real values -----------------------------------
+.env
+.env.*
+!.env.example
+# --- Build output ------------------------------------------------------------
+dist/
+build/
+out/
+.next/
+.turbo/
+coverage/
+.gradle/
+*.tsbuildinfo
+# --- Editor and OS -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+# --- Logs and local scratch --------------------------------------------------
+*.log
+.scratch/
