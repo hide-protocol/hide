@@ -1,0 +1,21 @@
+{
+  "$schema": "https://codwen.com/schemas/ledger.schema.json",
+  "version": 1,
+  "ledgers": [
+    {
+      "id": "hide",
+      "kind": "tracker",
+      "path": "docs/HIDE.ledger.jsonl",
+      "views": [
+        {
+          "format": "csv",
+          "path": "docs/HIDE.csv"
+        },
+        {
+          "format": "md",
+          "path": "docs/HIDE.md"
+        }
+      ]
+    }
+  ]
+}

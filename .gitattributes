@@ -11,3 +11,4 @@ conformance/vectors/*.txt binary
 
 Cargo.lock linguist-generated
 conformance/node/pnpm-lock.yaml linguist-generated
+*.ledger.jsonl merge=union
