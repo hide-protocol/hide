@@ -16,6 +16,21 @@
           "path": "docs/HIDE.md"
         }
       ]
+    },
+    {
+      "id": "HIDE",
+      "kind": "tracker",
+      "path": "docs/HIDE.ledger.jsonl",
+      "views": [
+        {
+          "format": "csv",
+          "path": "docs/HIDE.csv"
+        },
+        {
+          "format": "md",
+          "path": "docs/HIDE.md"
+        }
+      ]
     }
   ]
 }
