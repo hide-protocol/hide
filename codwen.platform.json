@@ -1,76 +1,11 @@
 {
   "$schema": "https://standard.codwen.com/schema/codwen.platform.json",
-  "$comment": "The product surface as structured facts. Delete the sections this project does not have - every field is optional and each facet reports only what it is missing. Run `codwen explain product.model` for the shape.",
+  "$comment": "HIDE is a local encryption tool, not a web product: there is no hosted service, no user account and no tenancy, so only `surface` describes a fact about it. Sections the project does not have are omitted rather than guessed - each owning facet then reports them disabled, not absent.",
   "surface": {
-    "public": ["/", "/pricing", "/docs", "/login"],
-    "private": ["/app/*", "/settings/*"],
-    "individual": ["/app/profile", "/app/sessions"],
-    "shared": ["/app/workspace/*"],
-    "classification": ["public", "internal", "personal"]
-  },
-  "identity": {
-    "methods": ["passkey", "password", "oidc"],
-    "providers": ["google", "github"],
-    "mfa": ["totp", "recovery-codes"],
-    "session": "httpOnly-cookie",
-    "recovery": "verified-email",
-    "issuer": null
-  },
-  "roles": [
-    {
-      "key": "owner",
-      "label": "Owner",
-      "screens": ["*"],
-      "permissions": ["*"],
-      "enforcedBy": "server"
-    },
-    {
-      "key": "member",
-      "label": "Member",
-      "screens": ["/app/*"],
-      "permissions": ["read", "write"],
-      "enforcedBy": "server"
-    },
-    {
-      "key": "viewer",
-      "label": "Viewer",
-      "screens": ["/app/*"],
-      "permissions": ["read"],
-      "enforcedBy": "server"
-    }
-  ],
-  "tenancy": {
-    "model": "shared-schema",
-    "isolateBy": "organization_id",
-    "enforcedBy": ["app-query-helper"],
-    "leakTest": null
-  },
-  "domains": [
-    {
-      "host": "app.example.com",
-      "purpose": "console",
-      "env": "prod",
-      "canonical": true
-    },
-    {
-      "host": "api.example.com",
-      "purpose": "api",
-      "env": "prod",
-      "canonical": true
-    },
-    {
-      "host": "example.com",
-      "purpose": "marketing",
-      "env": "prod",
-      "canonical": true,
-      "redirectFrom": ["www.example.com"]
-    }
-  ],
-  "stores": [],
-  "routes": {
-    "manifest": null,
-    "convention": "filesystem app-router",
-    "protectedGlob": ["/app/**"],
-    "deepLinks": []
+    "public": ["/", "/privacy.html", "/terms.html", "/llms.txt", "/llms-full.txt", "/.well-known/security.txt"],
+    "private": ["the key files, containers, identity logs and epoch stores a user keeps on their own disk"],
+    "individual": ["keys a user generates and holds with `hide keygen` / `hide identity-create`"],
+    "shared": ["containers and messages a user sends to named recipients"],
+    "classification": ["public", "personal", "secret"]
   }
 }

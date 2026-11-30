@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms — HIDE</title>
+<meta name="description" content="The terms you use HIDE under: the Apache License 2.0, and the fact that HIDE is experimental and unaudited software provided as is.">
+<link rel="canonical" href="https://hide-protocol.github.io/hide/terms.html">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root { --bg:#fff; --fg:#1b1f23; --muted:#57606a; --line:#d0d7de; --link:#0550ae; --warn-bg:#fff4d6; --warn-fg:#5a3d00; --warn-line:#e0b04a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --line:#30363d; --link:#79b8ff; --warn-bg:#3a2a00; --warn-fg:#ffd479; --warn-line:#8a6d1f; } }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }
+  main { max-width:48rem; margin:0 auto; padding:1.5rem 1.25rem 4rem }
+  a { color:var(--link) }
+  h1 { font-size:1.7rem; margin:1rem 0 .5rem }
+  h2 { font-size:1.2rem; margin:1.8rem 0 .5rem }
+  ul { padding-left:1.3rem } li { margin:.25rem 0 }
+  .banner { background:var(--warn-bg); color:var(--warn-fg); border:1px solid var(--warn-line); border-radius:6px; padding:.75rem 1rem; font-weight:600 }
+  footer { margin-top:3rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); padding-top:1rem }
+</style>
+</head>
+<body>
+<main>
+  <h1>Terms</h1>
+
+  <p class="banner" role="note">HIDE is experimental and unaudited. Do not use it for sensitive data.</p>
+
+  <h2>Licence</h2>
+  <p>HIDE is open source and you use it under the <strong>Apache License, Version 2.0</strong>. The
+  full text is in
+  <a href="https://github.com/hide-protocol/hide/blob/main/LICENSE">LICENSE</a>; the same licence
+  covers the specification and the conformance vectors. The licence grants you the rights it lists
+  and, like nearly all open-source licences, disclaims warranty and limits liability. Nothing on
+  this page narrows or replaces it.</p>
+
+  <h2>The state of the software</h2>
+  <ul>
+    <li>The wire format is a release candidate, not 1.0, and may change before 1.0. A change is
+    announced in <a href="https://github.com/hide-protocol/hide/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+    and in the specification, as
+    <a href="https://github.com/hide-protocol/hide/blob/main/docs/stability.md">docs/stability.md</a> describes.</li>
+    <li><strong>No third party has audited HIDE.</strong> The post-quantum crates it depends on are
+    unaudited as well; see
+    <a href="https://github.com/hide-protocol/hide/blob/main/docs/audit-status.md">docs/audit-status.md</a>.</li>
+    <li>The installers and executables are not code-signed. Verify a download against the release's
+    <code>SHA256SUMS</code> and with
+    <code>gh attestation verify &lt;file&gt; --repo hide-protocol/hide</code>.</li>
+    <li>The software is provided "as is", without warranty of any kind, and the authors are not
+    liable for any damage arising from its use — as stated in the Apache License.</li>
+  </ul>
+
+  <h2>Export notice</h2>
+  <p>HIDE contains cryptographic software. Its source and the binaries built from it are published
+  openly and without restriction. Laws on the import, possession, use and re-export of encryption
+  software differ between countries, and you are responsible for complying with those that apply to
+  you.</p>
+
+  <h2>This website</h2>
+  <p>The pages here are static documentation for the project. They are not a service, and no
+  account, payment or agreement is required to read them. See <a href="privacy.html">Privacy</a> for
+  what the site and the software do with data.</p>
+
+  <footer>HIDE · Apache-2.0 · <a href="./">home</a> · <a href="privacy.html">privacy</a></footer>
+</main>
+</body>
+</html>
