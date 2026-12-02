@@ -47,4 +47,12 @@ ignore = [
   # 2.x, which is a JS-and-Rust upgrade, not a lockfile update.
   "RUSTSEC-2026-0195",
   "RUSTSEC-2026-0194",
+  # chrono 0.4.45 <- serde_with 3.24.0 <- tauri-utils 2.9.3 <- tauri 2.11.6
+  # (also tauri-build / tauri-codegen on the build side). chrono 0.4 is
+  # unmaintained with "no safe upgrade": the advisory names no patched release,
+  # so no lockfile update removes it. It is reached only through serde_with's
+  # (de)serialisation path inside the Tauri build/config crates; hide-desktop
+  # parses no date from any untrusted input. Leaves when tauri-utils drops the
+  # serde_with/chrono path (a Tauri upgrade, not a lockfile update).
+  "RUSTSEC-2026-0543",
 ]

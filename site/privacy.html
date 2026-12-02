@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — HIDE</title>
+<meta name="description" content="What HIDE and this website do with data: nothing is collected. HIDE has no telemetry, no update check, no crash reporting and no accounts.">
+<link rel="canonical" href="https://hide-protocol.github.io/hide/privacy.html">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root { --bg:#fff; --fg:#1b1f23; --muted:#57606a; --line:#d0d7de; --link:#0550ae; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --line:#30363d; --link:#79b8ff; } }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif }
+  main { max-width:48rem; margin:0 auto; padding:1.5rem 1.25rem 4rem }
+  a { color:var(--link) }
+  h1 { font-size:1.7rem; margin:1rem 0 .5rem }
+  h2 { font-size:1.2rem; margin:1.8rem 0 .5rem }
+  ul { padding-left:1.3rem } li { margin:.25rem 0 }
+  footer { margin-top:3rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); padding-top:1rem }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy</h1>
+
+  <p>This page states what HIDE — the software and this website — does with data. It is a plain
+  description of the code in this project, not a promise beyond it.</p>
+
+  <h2>The software</h2>
+  <ul>
+    <li>HIDE has <strong>no telemetry, no update check, no crash reporting and no accounts</strong>.</li>
+    <li>No code written in this repository — the Rust crates, the <code>hide</code> command-line
+    tool, the SDKs, and the desktop application's Rust and TypeScript — opens a network connection.
+    The local agent (<code>hide agent</code>) listens on a Unix socket or a Windows named pipe only.</li>
+    <li>Files, keys and messages you encrypt stay on your machine. There is no service, no directory
+    and no server that receives them.</li>
+    <li>Two components are outside that statement: the desktop application is built on Tauri and
+    draws its window with the system webview (WebView2 on Windows, WebKit elsewhere), which HIDE
+    does not control; and the Windows installer may download Microsoft's WebView2 runtime from
+    Microsoft if it is not already installed.</li>
+    <li>The maintainer receives no personal data from your use of the software.</li>
+  </ul>
+
+  <h2>This website</h2>
+  <ul>
+    <li>This site is a set of static files. It loads <strong>no scripts, fonts or analytics</strong>
+    from anywhere, and sets no cookies and no local storage.</li>
+    <li>It is hosted on GitHub Pages. As GitHub explains, GitHub logs the IP address of every visitor
+    to a Pages site for security:
+    <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">What is GitHub Pages?</a>.
+    That logging is GitHub's, not HIDE's.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p>Privacy questions go to the same place as security questions:
+  <a href="mailto:hide-security@codai.ro">hide-security@codai.ro</a> or the
+  <a href="https://github.com/hide-protocol/hide/security/advisories/new">private advisory form</a>.
+  See also <a href="terms.html">Terms</a> and <a href="https://github.com/hide-protocol/hide/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+
+  <footer>HIDE · Apache-2.0 · <a href="./">home</a> · <a href="terms.html">terms</a></footer>
+</main>
+</body>
+</html>

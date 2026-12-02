@@ -10,6 +10,36 @@
   "facets": {},
   "off": [],
   "attestations": {
+    "config.env-docs": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "The repository reads almost no environment. The only variables are development/test overrides, each cited in .env.example with the file that reads it (HIDE_LIBRARY + HIDE_ALLOW_LIBRARY_OVERRIDE in every SDK, HIDE_CROSS_REQUIRE in conformance/cross-surface/verify.mjs, HIDE_SKIP_PUSH_CHECKS in .husky/pre-push, XDG_RUNTIME_DIR in apps/hide-cli/src/transport.rs, HIDE_GEM_PLATFORM in publish-sdks.yml). .env.example is the single list; README.md 'Installing' also describes the library override in prose."
+    },
+    "product.model-reviewed": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "codwen.platform.json was checked against the running product: HIDE is a local encryption tool with no hosted service, no account and no tenancy, so only the surface section applies. The public paths match site/ (index.html, privacy.html, terms.html, llms.txt, .well-known/security.txt as deployed by .github/workflows/pages.yml); the private/individual/shared entries describe the on-disk key files, containers, identity logs and epoch stores produced by apps/hide-cli and crates/hide-*."
+    },
+    "test.coverage": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Line coverage is deliberately not the signal for a wire-format engine, and is not measured. The verification the repository relies on instead is: 473 tests via `cargo test --workspace --all-features`, the 86 frozen conformance vectors under conformance/vectors (opened and refused by both the Rust crates and the independent Node implementation), the differential run on every CI push, and eleven libFuzzer targets run 45 s per push and four hours nightly (.github/workflows/fuzz-nightly.yml). A green coverage number would not add to those; see README.md 'What is verified today'."
+    },
+    "legal.cookie-consent": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "The public surface is the static project site (site/) hosted on GitHub Pages. It sets no cookies and no non-essential local storage, and loads no scripts, fonts or analytics (site/index.html footer, site/privacy.html). The applications are local: no code in the repository opens a network connection, so there is no cookie or consent surface in the product. Nothing is stored before consent because nothing non-essential is stored at all."
+    },
+    "legal.open-source-posture": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "Open source under the Apache License 2.0 (LICENSE; `license = \"Apache-2.0\"` in the root Cargo.toml workspace package; `license: Apache-2.0` in package.json). Source is at https://github.com/hide-protocol/hide and published to crates.io, PyPI, npm, RubyGems and NuGet. Contributions are accepted under CONTRIBUTING.md (no CLA/DCO gate stated); the dependency-licence policy is docs/legal/license-policy.md and the pre-add gate is cargo-deny in deny.toml."
+    },
+    "release.surfaces": {
+      "by": "Dragos Catalin Vladulescu",
+      "at": "2026-11-30",
+      "note": "The version is written in 23 places across seven ecosystems and moved together by scripts/set-version.ps1 (-Check asserts they agree in CI). Surfaces: the root and per-crate Cargo.toml files; apps/hide-desktop (package.json, src-tauri/tauri.conf.json, src-tauri/Cargo.toml); sdk/node, sdk/wasm (package.json), sdk/python (pyproject.toml), sdk/ruby (.gemspec), sdk/dotnet (.csproj), sdk/java (pom.xml); the hand-written BindingVersion constants in sdk/go/version.go, sdk/java Native.java and sdk/php Binding.php; packaging/aur/PKGBUILD, packaging/scoop/hide.json, packaging/homebrew/hide.rb; site/index.html (JSON-LD softwareVersion and the footer span); and CHANGELOG.md plus the git tag."
+    },
     "ci.slowest-gate-budget": {
       "by": "Dragos Catalin Vladulescu",
       "at": "2026-11-29",
