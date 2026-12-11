@@ -4,6 +4,21 @@
 
 This document says what may change while the version is 0.x, how a change is announced, and what has to be true before 1.0. It applies to the wire format, the Rust crates, the C ABI, the SDKs and the CLI. The normative wire format is [../spec/hide-1.md](../spec/hide-1.md); 0.9.0 is its release candidate.
 
+## Consumer pins
+
+At least one external consumer, **UVO** (the Universal Value Object standard,
+`E:\gh\uvo`), depends on HIDE through an **exact** requirement — `=0.10.0` on
+`hide-identity`, `hide-sign` and `hide-format` — rather than a caret range. Those
+rows in the table below therefore also describe the consumer boundary: a HIDE
+**patch** carrying a security fix is not picked up by such a consumer until a
+human edits the pin, and a **minor** that changes a consumed type is a deliberate
+follow-up on their side, never an automatic upgrade. The consumer-facing notes are
+[`integrations/uvo.md`](integrations/uvo.md) and
+[`integrations/uvo-profile.md`](integrations/uvo-profile.md). The caveat those
+notes carry applies here too: of the crates UVO reaches for, `hide-sign` is only
+*stable-intent*, while `hide-identity` and `hide-format` are **evolving** — a
+minor bump may change them without a migration note.
+
 ## Wire format
 
 ### Frozen from 0.9.0
