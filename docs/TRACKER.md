@@ -72,6 +72,26 @@ The measurements below were taken at 0.10.0.
   maintained outside this repository has run it**, so criterion 3 for 1.0 is
   still open.
 
+## External consumer: UVO (accepted 2026-12-11)
+
+Row `INT-01` in [`tracker.csv`](tracker.csv). An independent standard — **UVO**
+(Universal Value Object), a currency-and-chain-neutral representation of value —
+consumes HIDE as its identity and cryptographic provider through an **exact**
+`=0.10.0` requirement on `hide-identity`, `hide-sign` and `hide-format`. The
+consumer boundary is now citable, not a draft: [`integrations/uvo.md`](integrations/uvo.md)
+states what a consumer MAY rely on and what it MUST build itself, and
+[`integrations/uvo-profile.md`](integrations/uvo-profile.md) records the consumed
+surface symbol by symbol with `file:line`. Both read `Status: accepted` since
+2026-12-11.
+
+The pin is recorded on HIDE's side in [`stability.md`](stability.md), and a
+runnable example (`cargo run -p hide-sign --example uvo_message`) shows the
+integration shape: an integrator signs and verifies an application message under
+a `UVO/` domain-separation context. This is a **documentation-only**
+relationship — no HIDE crate source changes. The one deliberate follow-up, a
+frozen cross-repo `UVO/` vector, is scoped rather than implemented, in
+[`integrations/vector-proposal-uvo-signature.md`](integrations/vector-proposal-uvo-signature.md).
+
 ## Reality check 2026-11-15 (phase 15, released as 0.10.0)
 
 The full audit and its numbers are in

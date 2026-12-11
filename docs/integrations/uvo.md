@@ -1,7 +1,7 @@
 # HIDE as the identity & cryptography layer for an economic protocol (UVO)
 
-Status: **proposal** · Date: 2026-12-07 · Audience: HIDE maintainers + any external protocol
-Author: (agent-authored draft, pending maintainer review)
+Status: **accepted** · Date: 2026-12-11 · Audience: HIDE maintainers + any external protocol
+Author: (maintainer-accepted, 2026-12-11)
 
 ## Why this document exists
 
@@ -68,8 +68,7 @@ UVO (`uvo-authority`), from "which device is trusted now" outward.
 
 ## Change discipline for this integration
 
-Identity evidence in HIDE is a **documentation-only** change from this integration, plus one
-correction: the README fuzz-target count (see `../../README.md`) understates the real number.
+Identity evidence in HIDE is a **documentation-only** change from this integration.
 
 ## Refs
 
