@@ -16,6 +16,7 @@ import {
   createDecipheriv,
   createHash,
   createHmac,
+  createPrivateKey,
   createPublicKey,
   generateKeyPairSync,
   hkdfSync,
@@ -61,6 +62,19 @@ const LEGACY_MINOR = 2;
 
 const VERIFYING_KEY_LEN = 1984;
 const SIGNATURE_LEN = 3373;
+// The cross-repo UVO vector: the bytes UVO's `uvo-hide` adapter consumes for a
+// transaction signature — a key derived from a 32-byte seed (§8.2) and a
+// deterministic signature over a fixed 32-byte id under the application context
+// `UVO/1.0 transaction`. The UVO repository pins the same bytes in
+// `crates/uvo-hide/tests/`, so the two implementations are checked against one
+// vector rather than each against itself.
+const UVO_CONTEXT = Buffer.from("UVO/1.0 transaction", "ascii");
+const UVO_MESSAGE = Buffer.from("UVO/1.0 transaction vector msg01", "ascii");
+const ED25519_IDENTITY_INFO = Buffer.from("HIDE/0.5 identity ed25519", "ascii");
+const ML_DSA_IDENTITY_INFO = Buffer.from("HIDE/0.5 identity ml-dsa-65", "ascii");
+// The PKCS#8 wrapper around a raw Ed25519 seed (RFC 8410), so node:crypto can
+// build the signing key the spec derives from a 32-byte seed.
+const ED25519_PKCS8_PREFIX = Buffer.from("302e020100300506032b657004220420", "hex");
 const CONTEXT_1_0 = Buffer.from("HIDE/1.0 container", "ascii");
 const TRANSCRIPT_1_0 = Buffer.from("HIDE/1.0 transcript", "ascii");
 const CONTEXT_LEGACY = Buffer.from("HIDE/0.5 container", "ascii");
@@ -976,6 +990,53 @@ export async function checkManifest(vectors, manifest, secret, identitySecret) {
   return [`manifest.json: ${manifest.vectors.length} vectors, sha256 verified; ${summary}`];
 }
 
+/// §8.2: one half of a signing identity is HKDF-Expand(PRK = seed, info, 32).
+/// Expand only, no Extract — the construction `recipientSeedFromMaster` uses;
+/// with a 32-byte output one HMAC-SHA256 block suffices.
+function identityHalf(seed, info) {
+  return createHmac("sha256", seed).update(concat(info, [1])).digest();
+}
+
+/// Reproduces the frozen cross-repo UVO/1.0 transaction vector with the
+/// independent primitives (node:crypto Ed25519, @noble ML-DSA-65). The manifest
+/// can only hash-check a `detached-signature`; this derives the key from the
+/// seed and re-signs, so a disagreement with the Rust reference is a failure and
+/// not two copies of the same bug.
+async function checkUvoSignature(vectors) {
+  const seed = await readVector(vectors, "uvo-transaction.test-seed");
+  const expectedPublic = await readVector(vectors, "uvo-transaction.test-public");
+  const expectedSignature = await readVector(vectors, "uvo-transaction.sig");
+  assert.equal(seed.length, 32, "the UVO seed is 32 bytes");
+
+  const edSeed = identityHalf(seed, ED25519_IDENTITY_INFO);
+  const mlSeed = identityHalf(seed, ML_DSA_IDENTITY_INFO);
+  const edPrivate = createPrivateKey({ key: concat(ED25519_PKCS8_PREFIX, edSeed), format: "der", type: "pkcs8" });
+  const edPublic = createPublicKey(edPrivate).export({ format: "der", type: "spki" }).subarray(ED25519_SPKI.length);
+  const ml = ml_dsa65.keygen(mlSeed);
+  const verifyingKey = concat(edPublic, ml.publicKey);
+  assert.equal(verifyingKey.length, VERIFYING_KEY_LEN, "the derived UVO verifying key is 1984 bytes");
+  assert.ok(verifyingKey.equals(expectedPublic), "the derived UVO verifying key reproduces the frozen bytes");
+
+  // Signing is deterministic with `extraEntropy: false` (FIPS 204 with rnd = 0),
+  // which is what the Rust reference produces, so the bytes must reproduce.
+  const payload = bindContext(UVO_CONTEXT, UVO_MESSAGE);
+  const signature = concat(
+    nodeSign(null, payload, edPrivate),
+    ml_dsa65.sign(payload, ml.secretKey, { extraEntropy: false }),
+  );
+  assert.equal(signature.length, SIGNATURE_LEN, "the reproduced UVO signature is 3373 bytes");
+  assert.ok(signature.equals(expectedSignature), "the reproduced UVO signature matches byte for byte");
+
+  // It verifies under `UVO/1.0 transaction` and is refused under another context,
+  // so the vector pins the context as well as the bytes.
+  assert.ok(verifyHybrid(verifyingKey, expectedSignature, payload), "the frozen UVO signature verifies");
+  assert.ok(
+    !verifyHybrid(verifyingKey, expectedSignature, bindContext(Buffer.from("UVO/1.0 mandate", "ascii"), UVO_MESSAGE)),
+    "the frozen UVO signature is refused under a different context",
+  );
+  return ["Rust -> independent Node reproduces the frozen UVO/1.0 transaction vector (seed, verifying key, signature)"];
+}
+
 async function main() {
   const root = new URL("../../", import.meta.url);
   const vectors = new URL("../vectors/", import.meta.url);
@@ -992,6 +1053,7 @@ async function main() {
   const identitySecret = existsSync(seedUrl) ? recipientSeedFromMaster(await readFile(seedUrl)) : null;
 
   out(await checkFrozen(vectors, secret, identitySecret));
+  out(await checkUvoSignature(vectors));
 
   const scratch = new URL(".copilot-tmp/", root);
   await mkdir(scratch, { recursive: true });

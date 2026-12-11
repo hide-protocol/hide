@@ -86,6 +86,9 @@
     {"path": "subsystems/rewritten-root.bin", "kind": "subsystem", "expect": "reject", "reason": "does not verify against the recorded proof", "sha256": "6aed8dce4e5b3334e2cf18a22fbab4cb3d7253f2c3bb3afdbb6562a65192974f"},
     {"path": "subsystems/root-at-5.bin", "kind": "subsystem", "expect": "open", "reason": "", "sha256": "2da239a9fef040c2cd08bd89a6aa363b185b496a3e47a340c9c5e0063239977f"},
     {"path": "subsystems/tree-root.bin", "kind": "subsystem", "expect": "open", "reason": "", "sha256": "82dabfba0ace9cb12f011dc8bcef33bcebfe0801e3eb642150a26f8a91bac09f"},
+    {"path": "uvo-transaction.sig", "kind": "detached-signature", "expect": "open", "reason": "", "sha256": "0bb74013629e1e7168132547234c4f80d0778071b20a4d532c8ec3f1b305b8a5"},
+    {"path": "uvo-transaction.test-public", "kind": "public-key", "expect": "open", "reason": "", "sha256": "9b9d244b665bed574eaf6629a6a938ce05530065572256994acb4dab512921ce"},
+    {"path": "uvo-transaction.test-seed", "kind": "key", "expect": "open", "reason": "", "sha256": "ae0f45c49c28c027da45b43f73e92f7c8689645151ff215fd1456bdccf6926b1"},
     {"path": "v1-signed-confidential.hide", "kind": "container", "expect": "open", "reason": "", "sha256": "e6a6f481a3b7a254e8ea36679fd1c79a2b28b5042e5da5879cfb23dd20fbf864"},
     {"path": "v1-signed.hide", "kind": "container", "expect": "open", "reason": "", "sha256": "381ff30a7f22f025b0cbd33c4d143e892dfc261d6f8790176a7f1d92c9a47e5d"}
   ]

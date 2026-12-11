@@ -12,7 +12,7 @@ refuse to overwrite an existing vector with different bytes, and the pre-push ho
 
 ## manifest.json
 
-`manifest.json` (`"format": "hide-vectors/1"`) lists every vector in this directory — 86 of them at
+`manifest.json` (`"format": "hide-vectors/1"`) lists every vector in this directory — 89 of them at
 the time of writing; the manifest itself is authoritative — one entry each:
 
 | field | meaning |
@@ -28,8 +28,8 @@ The top-level `secret` names the key most containers are sealed to (`recipient.t
 before using a vector, so a corrupted checkout fails loudly. `detached-signature` entries cover an
 implementation-defined format (spec §14): verify the hash, and treat the rest as informative.
 
-Current totals: container 10 open / 28 reject; key 4 / 1; public-key 4 / 4; subsystem 24 / 9;
-detached-signature 2 / 0.
+Current totals: container 10 open / 28 reject; key 5 / 1; public-key 5 / 4; subsystem 24 / 9;
+detached-signature 3 / 0.
 
 ## Families
 
@@ -60,13 +60,17 @@ Plaintext is in the matching `.txt`.
 | `identity.test-seed`, `identity.test-public` | a 32-byte master seed and the recipient public key derived from it (spec §9.1) |
 | `protected-identity.test-secret` | the same master seed, sealed with Argon2id+ChaCha20-Poly1305 under a recorded passphrase (spec §9.2–§9.4). The only frozen *positive* key file: every other one here must be refused. It is hash-pinned rather than driven, because no conformance verb takes a passphrase and an implementation must not read one from anywhere but a terminal (§15.5) |
 | `signer.test-seed`, `signer.test-public` | a HIDE-Sign seed and its 1984-byte verifying key (spec §8.2) |
+| `uvo-transaction.test-seed`, `uvo-transaction.test-public` | the cross-repo UVO signer: a HIDE-Sign seed and its 1984-byte verifying key (spec §8.2), the same bytes the UVO repository pins |
 | `signed.test-public` | the verifying key of the signed container vectors |
 
 ### Detached signatures (implementation-defined)
 
 `hello.sig` and `empty.sig` are raw 3373-byte HIDE-Sign signatures by `signer.test-seed` over
 `hello.txt` and the empty message under context `HIDE/0.5 vector`. Signing is deterministic, so they
-must also reproduce byte for byte.
+must also reproduce byte for byte. `uvo-transaction.sig` is the 3373-byte signature by
+`uvo-transaction.test-seed` over a fixed 32-byte transaction id under the application context
+`UVO/1.0 transaction`; the UVO repository verifies it with `uvo-transaction.test-public`, so both
+repositories are pinned to one vector.
 
 ### Subsystems (`subsystems/`)
 
@@ -109,7 +113,7 @@ node verify.mjs
 ```
 
 It prints one `PASS` line per check, including
-`manifest.json: 86 vectors, sha256 verified; …`, and exits non-zero on the first failure.
+`manifest.json: 89 vectors, sha256 verified; …`, and exits non-zero on the first failure.
 
 Rust:
 

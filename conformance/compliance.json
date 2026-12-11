@@ -6,22 +6,22 @@
     "directory": "conformance/vectors",
     "manifest": "conformance/vectors/manifest.json",
     "format": "hide-vectors/1",
-    "manifestSha256": "147d69048db398d2d206164740299820a6f59b3cbee758f9772a9fcf4e611128",
+    "manifestSha256": "a2a583ef6980e0d571979b794e0fdda73d65e86f5d8d7310a777bd577f0a0606",
     "counts": {
       "container": {
         "open": 10,
         "reject": 28
       },
       "detached-signature": {
-        "open": 2,
+        "open": 3,
         "reject": 0
       },
       "public-key": {
-        "open": 4,
+        "open": 5,
         "reject": 4
       },
       "key": {
-        "open": 4,
+        "open": 5,
         "reject": 1
       },
       "subsystem": {
@@ -29,7 +29,7 @@
         "reject": 9
       }
     },
-    "total": 86,
+    "total": 89,
     "defaultSecret": "recipient.test-secret",
     "frozen": "The vector files are frozen artifacts (docs/stability.md); the harness only reads them and writes nothing inside conformance/vectors."
   },
@@ -137,6 +137,7 @@
         "recipient.test-secret",
         "identity.test-seed",
         "signer.test-seed",
+        "uvo-transaction.test-seed",
         "protected-identity.test-secret",
         "rejections/argon2-memory.test-secret"
       ]
@@ -150,10 +151,21 @@
         "identity.test-public",
         "signed.test-public",
         "signer.test-public",
+        "uvo-transaction.test-public",
         "rejections/small-order.test-public",
         "rejections/non-canonical-ed25519.test-public",
         "rejections/x25519-high-bit.test-public",
         "rejections/x25519-not-reduced.test-public"
+      ]
+    },
+    {
+      "id": "uvo-transaction-signature",
+      "statement": "The cross-repo vector UVO consumes: a seed derives a 1984-byte verifying key that signs a fixed 32-byte transaction id under the application context UVO/1.0 transaction, reproducing a deterministic 3373-byte signature. The UVO repository pins the same bytes in crates/uvo-hide/tests.",
+      "spec": "§8.2, §8.5",
+      "vectors": [
+        "uvo-transaction.test-seed",
+        "uvo-transaction.test-public",
+        "uvo-transaction.sig"
       ]
     },
     {
@@ -261,7 +273,7 @@
     },
     {
       "id": "frozen-hashes",
-      "statement": "Every vector hashes to the sha256 the manifest records, including the two implementation-defined detached signatures whose content is not otherwise constrained.",
+      "statement": "Every vector hashes to the sha256 the manifest records, including the three implementation-defined detached signatures whose content is not otherwise constrained.",
       "spec": "Conformance, conformance/vectors/README.md",
       "vectors": [
         "empty.hide",
@@ -348,6 +360,9 @@
         "subsystems/rewritten-root.bin",
         "subsystems/root-at-5.bin",
         "subsystems/tree-root.bin",
+        "uvo-transaction.sig",
+        "uvo-transaction.test-public",
+        "uvo-transaction.test-seed",
         "v1-signed-confidential.hide",
         "v1-signed.hide"
       ]
@@ -798,6 +813,15 @@
       "expect": "open"
     },
     "subsystems/tree-root.bin": {
+      "expect": "open"
+    },
+    "uvo-transaction.sig": {
+      "expect": "open"
+    },
+    "uvo-transaction.test-public": {
+      "expect": "open"
+    },
+    "uvo-transaction.test-seed": {
       "expect": "open"
     },
     "v1-signed-confidential.hide": {

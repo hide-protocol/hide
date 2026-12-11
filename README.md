@@ -39,15 +39,15 @@ Every claim below was produced by a command in this repository, on Rust 1.99.0 (
 - **Forward compatibility is tested, not promised**: the GREASE vectors (`grease.hide`,
   `grease-signed.hide`, `grease-minor.hide`) carry an unknown recipient stanza, ignorable header and
   metadata extensions and a future minor, and must open. `conformance/vectors/manifest.json` lists
-  all 86 vectors with expected outcome and SHA-256 ([conformance/vectors/README.md](conformance/vectors/README.md)).
-- **Fuzzed**: eleven libFuzzer targets under `fuzz/` (`format_header`, `object_open`,
+  all 89 vectors with expected outcome and SHA-256 ([conformance/vectors/README.md](conformance/vectors/README.md)).
+- **Fuzzed**: sixteen libFuzzer targets under `fuzz/` (`format_header`, `object_open`,
   `keyring_open`, `identity_log`, `epoch_chain`, `transparency_proofs`, `challenge_decode`,
-  `mls_message`, `epoch_store`, `checkpoint_note`, `identity_bindings`) run 45 seconds each in CI
+  `mls_message`, `epoch_store`, `checkpoint_note`, `identity_bindings`, `agent_request`, `device_credential`, `public_key_armor`, `relying_party`, `ffi_bytes`) run 45 seconds each in CI
   on every push and four hours each nightly with a corpus carried forward. The nightly workflow
   opens an issue when a target fails. Two nightly jobs in October 2026 (`identity_log` on the 5th,
   `object_open` on the 21st) lost their hosted runner before any step ran, so they left no
   reproducer and no issue; the list of workflow runs, not the issue list, is the complete record.
-- `unsafe_code = "forbid"` in every crate except `hide-ffi`, where the C ABI needs it; 473 tests
+- `unsafe_code = "forbid"` in every crate except `hide-ffi`, where the C ABI needs it; 474 tests
   (`cargo test --workspace --all-features`).
 - **Independent interoperability**: a separate Node implementation (`@hpke/hybridkem-x-wing`, `cbor`,
   Node `crypto`) decrypts the Rust vectors (`node conformance/node/verify.mjs`), and the
