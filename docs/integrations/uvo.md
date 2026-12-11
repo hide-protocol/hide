@@ -58,6 +58,14 @@ writing). The wire format is a release candidate and crate APIs marked "evolving
 - A **transparency service** (operator + witness + gossip) if split-view protection is required.
 - **Key↔entity attestation** (who a key belongs to) via credentials/inspectors, kept outside HIDE.
 
+## Where the consumer stands today (2026-12-11)
+
+UVO's economic instruction set now has **sixteen** kinds, the last four being
+`Pledge` (GD-0008), `Lend` (GD-0009), `Attest` (GD-0010) and `Prove` (GD-0011), and
+its reference plus two independent implementations agree on every frozen
+conformance vector. None of that authority model is HIDE's to build — it stays in
+UVO (`uvo-authority`), from "which device is trusted now" outward.
+
 ## Change discipline for this integration
 
 Identity evidence in HIDE is a **documentation-only** change from this integration, plus one
