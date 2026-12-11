@@ -15,6 +15,8 @@ HIDE is hybrid post-quantum file encryption (X25519 + ML-KEM-768 via X-Wing, NIS
 | [architecture.md](architecture.md) | Crate boundaries, the C ABI, how SDKs load the core, how CI enforces invariants |
 | [audit-status.md](audit-status.md) | What has been reviewed, by whom, and what an audit should cover |
 | [advisories.md](advisories.md) | Published security advisories (none yet) and their format |
+| [integrations/uvo.md](integrations/uvo.md) | What an external protocol (UVO) may rely on from HIDE, and what it must build itself |
+| [integrations/uvo-profile.md](integrations/uvo-profile.md) | The symbol-by-symbol HIDE surface one consumer (UVO) actually calls |
 | [TRACKER.md](TRACKER.md) | Work tracker |
 | [next-round-ideas.md](next-round-ideas.md) | What is not done yet, ranked, with the recommended next round |
 
