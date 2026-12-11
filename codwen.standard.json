@@ -23,7 +23,7 @@
     "test.coverage": {
       "by": "Dragos Catalin Vladulescu",
       "at": "2026-11-30",
-      "note": "Line coverage is deliberately not the signal for a wire-format engine, and is not measured. The verification the repository relies on instead is: 473 tests via `cargo test --workspace --all-features`, the 86 frozen conformance vectors under conformance/vectors (opened and refused by both the Rust crates and the independent Node implementation), the differential run on every CI push, and eleven libFuzzer targets run 45 s per push and four hours nightly (.github/workflows/fuzz-nightly.yml). A green coverage number would not add to those; see README.md 'What is verified today'."
+      "note": "Line coverage is deliberately not the signal for a wire-format engine, and is not measured. The verification the repository relies on instead is: 474 tests via `cargo test --workspace --all-features`, the 89 frozen conformance vectors under conformance/vectors (opened and refused by both the Rust crates and the independent Node implementation), the differential run on every CI push, and eleven libFuzzer targets run 45 s per push and four hours nightly (.github/workflows/fuzz-nightly.yml). A green coverage number would not add to those; see README.md 'What is verified today'."
     },
     "legal.cookie-consent": {
       "by": "Dragos Catalin Vladulescu",
