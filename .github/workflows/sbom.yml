@@ -37,7 +37,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
       # Prebuilt, like cargo-audit in supply-chain.yml; the workspace ships no
       # extra tool.
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2
+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2
         with:
           tool: cargo-cyclonedx
       # --all: every member of the root workspace. The desktop and fuzz crates
