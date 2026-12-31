@@ -30,7 +30,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "koffi": "3.3.1"
+    "koffi": "3.5.1"
   },
   "optionalDependencies": {
     "@hide-protocol/darwin-arm64": "0.10.0",
@@ -42,8 +42,8 @@
     "@hide-protocol/win32-x64": "0.10.0"
   },
   "devDependencies": {
-    "@types/node": "26.6.2",
-    "typescript": "7.0.2"
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
   },
   "keywords": [
     "encryption",
